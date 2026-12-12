@@ -23,7 +23,7 @@
             "elm/bytes": "1.0.8",
             "elm/time": "1.0.0",
             "elm/url": "1.0.0",
-            "elm/virtual-dom": "1.0.3",
+            "elm/virtual-dom": "1.0.6",
             "rtfeldman/elm-hex": "1.0.0"
         }
     },
