@@ -1,0 +1,35 @@
+[modules.dang-sdk]
+source = "github.com/dagger/dang-sdk"
+
+[sdks.dang]
+module = "dang-sdk"
+
+[modules.ci]
+main = true
+source = "ci"
+
+[sdks.dang.scopes.ci]
+is-module = true
+clients = ["github.com/bytes-zone/common/elm"]
+
+[modules.typos]
+source = "github.com/bytes-zone/common/typos"
+
+[modules.renovate]
+source = "github.com/bytes-zone/common/renovate"
+
+[modules.oxfmt]
+source = "github.com/bytes-zone/common/oxfmt"
+
+[modules.woodpecker]
+source = "github.com/bytes-zone/common/woodpecker"
+
+[modules.renovate.settings]
+automerge = true
+
+[modules.ci.settings]
+deployRegistryUsername = "env://GHCR_USERNAME"
+deployRegistryPassword = "env://GHCR_PASSWORD"
+
+[modules.elm]
+source = "github.com/bytes-zone/common/elm"

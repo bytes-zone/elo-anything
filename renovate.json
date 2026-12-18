@@ -1,6 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "github>bytes-zone/common//renovate/dagger-docker-images",
+    "github>bytes-zone/common//renovate/dagger-lock",
+    "github>bytes-zone/common//renovate/dagger-module"
+  ],
+  "packageRules": [
+    {
+      "matchPackageNames": [
+        "*"
+      ],
+      "automerge": true,
+      "automergeType": "branch"
+    }
   ]
 }

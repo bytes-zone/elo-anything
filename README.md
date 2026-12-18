@@ -32,10 +32,9 @@ Go play with a live version at [elo.bytes.zone](https://elo.bytes.zone).
 
 But if you want to hack locally:
 
-1. have direnv and nix
-2. clone and `cd` here 
-3. run `modd` to start the development server (it will tell you where to go to view the result)
-3. run `nix-build` to build a deployable version
+1. Install Dagger (1.0.0+ or a beta)
+2. `dagger check` to check changes
+3. `dagger start` to preview the site on port 80
 
 ## License
 

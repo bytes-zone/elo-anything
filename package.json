@@ -1,0 +1,26 @@
+{
+  "name": "elo-anything",
+  "version": "1.0.0",
+  "description": "I love using [idea fight](https://idea-fight.hoelz.ro) to rank things. It's pretty nice! I can get an idea of the top item in a list in `O(n)` time, and finding all values is `O(n log n)` (see [Rob Hoelz's blog post about idea fight](https://hoelz.ro/blog/idea-fight).) I've used idea fight for years, but recently I've been running into some problems when using it:",
+  "homepage": "https://github.com/bytes-zone/elo-anything#readme",
+  "bugs": {
+    "url": "https://github.com/bytes-zone/elo-anything/issues"
+  },
+  "license": "ISC",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bytes-zone/elo-anything.git"
+  },
+  "directories": {
+    "test": "tests"
+  },
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "elm-test": "0.19.3-0"
+  }
+}
