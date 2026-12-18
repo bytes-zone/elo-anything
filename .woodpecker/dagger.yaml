@@ -1,0 +1,26 @@
+when:
+    event:
+        - push
+        - manual
+steps:
+    - name: Check
+      image: registry.dagger.io/engine:v1.0.0-beta.32
+      environment:
+        DAGGER_ENGINE: tcp://host.containers.internal:1234
+        DAGGER_NO_NAG: "1"
+      commands:
+        - dagger check --progress auto
+    - name: Deploy
+      image: registry.dagger.io/engine:v1.0.0-beta.32
+      environment:
+        DAGGER_ENGINE: tcp://host.containers.internal:1234
+        DAGGER_NO_NAG: "1"
+        GHCR_USERNAME:
+            from_secret: ghcr_username
+        GHCR_PASSWORD:
+            from_secret: ghcr_password
+      commands:
+        - dagger call deploy --progress auto
+      when:
+        - event: push
+          branch: main

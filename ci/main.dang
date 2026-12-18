@@ -1,0 +1,38 @@
+type Ci {
+  pub containerImage(ws: Workspace!): Container! {
+    container
+      .from("caddy:2.11.4-alpine")
+      .withMountedFile("/public/index.html", elm.make(ws, "src/Main.elm", HTML))
+      .withExposedPort(80)
+      .withDefaultArgs(["caddy", "file-server", "--root", "/public"])
+  }
+
+  pub preview(ws: Workspace!): Service! {
+    containerImage(ws).asService
+  }
+
+  pub containerSmokeTest(ws: Workspace!): Void @check {
+    container
+      .from("alpine:3.25.1")
+      .withExec(["apk", "add", "--update", "--no-cache", "curl"])
+      .withServiceBinding("web", preview(ws))
+      .withExec(["curl", "--verbose", "--fail-with-body", "web"])
+      .sync
+
+    null
+  }
+
+  deployRegistryUsername: Secret!
+  deployRegistryPassword: Secret!
+
+  pub deploy(ws: Workspace!): String! {
+    containerImage(ws)
+      .withRegistryAuth(
+        "ghcr.io",
+        deployRegistryUsername.plaintext,
+        deployRegistryPassword,
+      )
+      .publish("ghcr.io/bytes-zone/elo-anything:main")
+  }
+}
+
