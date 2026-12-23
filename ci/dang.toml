@@ -1,0 +1,11 @@
+dang = "2.5"
+
+[imports]
+
+[imports.Dagger]
+dagger = "v1.0.0"
+
+[imports.Dagger.modules]
+
+[imports.Dagger.modules.elm]
+source = "github.com/bytes-zone/common/elm@main"
