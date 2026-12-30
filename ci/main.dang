@@ -2,7 +2,7 @@ type Ci {
   pub containerImage(ws: Workspace!): Container! {
     container
       .from("caddy:2.11.9-alpine")
-      .withMountedFile("/public/index.html", elm.make(ws, "src/Main.elm", HTML))
+      .withFile("/public/index.html", elm.make(ws, "src/Main.elm", HTML))
       .withExposedPort(80)
       .withDefaultArgs(["caddy", "file-server", "--root", "/public"])
   }
